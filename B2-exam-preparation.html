@@ -931,209 +931,73 @@
         });
     }
 
-    /* =====================================================
-       STEP 4b · CANDIDATE TASK 1 IMPROVEMENT
-       ===================================================== */
-    const CANDIDATE_IMPROVE_KEY = 'bespellbee_candidate_improve_v1';
-    const candidateImprove = document.getElementById('candidate-improve');
-    const candidateImproveResult = document.getElementById('candidate-improve-result');
+    <!-- ===== NEW: Step 4b — improve the authentic candidate ===== -->
+            <h3 class="step">Step 4b · Improve the authentic candidate's Writing Task 1 response</h3>
+            <p class="hint">Based on your evaluation of the teacher's Writing Task 1 model and the IELTS assessment criteria, write bullet-point suggestions only for improving the authentic candidate's Task 1 response.</p>
 
-    if (candidateImprove) {
-        candidateImprove.value = localStorage.getItem(CANDIDATE_IMPROVE_KEY) || '';
-    }
+            <label for="candidate-improve" class="hint">Bullet-point suggestions for the authentic candidate's Task 1 response:</label>
+            <textarea id="candidate-improve" class="note" placeholder="- Improve the overview by...&#10;- Correct the data accuracy...&#10;- Use more precise comparative language..."></textarea>
 
-    const saveCandidateImprove = document.getElementById('save-candidate-improve');
-    if (saveCandidateImprove) {
-        saveCandidateImprove.addEventListener('click', function () {
-            localStorage.setItem(CANDIDATE_IMPROVE_KEY, candidateImprove.value);
-            candidateImproveResult.textContent = 'Suggestions saved locally.';
-            candidateImproveResult.className = 'result good';
-        });
-    }
+            <div class="actions">
+                <button class="btn" type="button" id="save-candidate-improve">Save suggestions</button>
+                <button class="btn ghost" type="button" id="clear-candidate-improve">Clear</button>
+            </div>
+            <p class="result" id="candidate-improve-result"></p>
 
-    const clearCandidateImprove = document.getElementById('clear-candidate-improve');
-    if (clearCandidateImprove) {
-        clearCandidateImprove.addEventListener('click', function () {
-            localStorage.removeItem(CANDIDATE_IMPROVE_KEY);
-            candidateImprove.value = '';
-            candidateImproveResult.textContent = 'Cleared.';
-            candidateImproveResult.className = 'result';
-        });
-    }
+            <!-- ===== Step 5 — now Task 1 only ===== -->
+            <h3 class="step">Step 5 · Compare with an LLM — Task 1 only, paste and evaluate only</h3>
+            <p class="hint">Use an LLM only for the Writing Task 1 chart response, not for the Task 2 essay. Paste the AI-generated Task 1 response below and evaluate it against the same four criteria, comparing it with the authentic candidate's response and the teacher's model.</p>
 
-    /* =====================================================
-       STEP 5 · LLM RESPONSE + EVALUATION NOTE
-       ===================================================== */
-    const AI_KEY = 'bespellbee_ai_response_v1';
-    const COMPARE_KEY = 'bespellbee_llm_compare_v1';
-    const aiResponse = document.getElementById('ai-response');
-    const compareNote = document.getElementById('llm-compare');
-    const compareResult = document.getElementById('compare-result');
+            <label for="ai-response" class="hint">Paste the AI-generated Task 1 response (chart) only:</label>
+            <textarea id="ai-response" class="note"
+                placeholder="Paste the LLM-generated Task 1 response here..."></textarea>
 
-    if (aiResponse) {
-        aiResponse.value = localStorage.getItem(AI_KEY) || '';
-    }
-    if (compareNote) {
-        compareNote.value = localStorage.getItem(COMPARE_KEY) || '';
-    }
+            <label for="llm-compare" class="hint">Evaluation notes — AI vs. candidate vs. teacher.</label>
+            <textarea id="llm-compare" class="note"
+                placeholder="Task Response / Coherence / Lexical Resource / Grammar..."></textarea>
 
-    const saveCompareBtn = document.getElementById('save-compare');
-    if (saveCompareBtn) {
-        saveCompareBtn.addEventListener('click', function () {
-            if (aiResponse) localStorage.setItem(AI_KEY, aiResponse.value);
-            if (compareNote) localStorage.setItem(COMPARE_KEY, compareNote.value);
-            compareResult.textContent = 'AI response and evaluation note saved locally.';
-            compareResult.className = 'result good';
-        });
-    }
+            <div class="actions">
+                <button class="btn" type="button" id="save-compare">Save comparison note</button>
+                <button class="btn ghost" type="button" id="clear-compare">Clear</button>
+            </div>
+            <p class="result" id="compare-result"></p>
 
-    const clearCompareBtn = document.getElementById('clear-compare');
-    if (clearCompareBtn) {
-        clearCompareBtn.addEventListener('click', function () {
-            localStorage.removeItem(AI_KEY);
-            localStorage.removeItem(COMPARE_KEY);
-            if (aiResponse) aiResponse.value = '';
-            if (compareNote) compareNote.value = '';
-            compareResult.textContent = 'Cleared.';
-            compareResult.className = 'result';
-        });
-    }
+            <h3 class="step">Step 6 · Put the feedback cycle in order</h3>
+            <p class="hint">Click the steps in the order the session recommends. Click a placed step to remove it.</p>
 
-    /* =====================================================
-       STEP 6 · ORDER THE FEEDBACK CYCLE
-       ===================================================== */
-    const ORDER_ITEMS = [
-        { id: '1', text: 'Show an authentic candidate essay without examiner comments.' },
-        { id: '2', text: 'Share the teacher’s AI-free model.' },
-        { id: '3', text: 'Give the four IELTS criteria without detailed descriptors.' },
-        { id: '4', text: 'Students act as examiner and evaluate the teacher’s writing.' },
-        { id: '5', text: 'Students use the experience to improve the candidate’s essay.' },
-        { id: '6', text: 'Peer feedback through role play — after teacher feedback.' }
-    ];
+            <div class="chip-pool" id="order-pool"></div>
+            <div class="order-list" id="order-list"></div>
 
-    const ORDER_CORRECT = ['1', '2', '3', '4', '5', '6'];
-    let orderPlaced = [];
+            <div class="actions">
+                <button class="btn" type="button" id="check-order">Check order</button>
+                <button class="btn ghost" type="button" id="reset-order">Reset</button>
+            </div>
+            <p class="result" id="order-result"></p>
+            <div class="feedback" id="order-feedback"></div>
 
-    function renderOrder() {
-        const pool = document.getElementById('order-pool');
-        const list = document.getElementById('order-list');
-        if (!pool || !list) return;
+            <!-- ===== NEW: Step 7 + 7b — Task 2 intro and body plan ===== -->
+            <h3 class="step">Step 7 · Write only the Writing Task 2 introduction — improve the teacher's intro</h3>
+            <p class="hint">A typical IELTS Writing Task 2 introduction is made up of: a background/hook statement (optional) + a paraphrase statement of the prompt using synonyms or word families + your opinion + an optional explanation statement telling the reader what each paragraph will be about, concisely, using short phrases separated by commas. The hook is not essential, but you can briefly incorporate it into the paraphrase statement.</p>
+            <p class="hint">Write only the introduction, improving the teacher's Task 2 introduction. Most importantly, justify your choices after you write it, and suggest other ways you could reformulate the introduction.</p>
 
-        pool.innerHTML = '';
-        list.innerHTML = '';
+            <label for="task2-intro" class="hint">Your improved Writing Task 2 introduction (introduction only):</label>
+            <textarea id="task2-intro" class="note" placeholder="Write only your improved introduction here..."></textarea>
 
-        ORDER_ITEMS.forEach(function (item) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip';
-            btn.textContent = item.text;
+            <label for="task2-intro-justify" class="hint">Justify your choices and suggest other ways to reformulate the introduction:</label>
+            <textarea id="task2-intro-justify" class="note" placeholder="Why did you choose these synonyms / this opinion / this structure?&#10;Alternative reformulations: ..."></textarea>
 
-            if (orderPlaced.indexOf(item.id) !== -1) {
-                btn.classList.add('used');
-            }
+            <h3 class="step">Step 7b · Plan the remainder of the body — bullet points only</h3>
+            <p class="hint">Based on the teacher's introduction and your own ideas, suggest what the other paragraphs should be about. Plan the remainder of the body in bullet points only, so you see that writing is not merely writing ideas straight away but planning first.</p>
 
-            btn.addEventListener('click', function () {
-                if (orderPlaced.indexOf(item.id) !== -1) return;
-                orderPlaced.push(item.id);
-                renderOrder();
-            });
+            <label for="task2-body-plan" class="hint">Bullet-point plan for the remaining body paragraphs:</label>
+            <textarea id="task2-body-plan" class="note" placeholder="- Body paragraph 1: ...&#10;- Body paragraph 2: ...&#10;- Conclusion: ..."></textarea>
 
-            pool.appendChild(btn);
-        });
-
-        orderPlaced.forEach(function (id, index) {
-            const item = ORDER_ITEMS.find(function (x) { return x.id === id; });
-            if (!item) return;
-
-            const row = document.createElement('div');
-            row.className = 'order-item';
-            row.innerHTML = '<span class="num">' + (index + 1) + '.</span>' +
-                            '<span>' + item.text + '</span>';
-
-            row.addEventListener('click', function () {
-                orderPlaced = orderPlaced.filter(function (x) { return x !== id; });
-                renderOrder();
-            });
-
-            list.appendChild(row);
-        });
-    }
-
-    const checkOrderBtn = document.getElementById('check-order');
-    if (checkOrderBtn) {
-        checkOrderBtn.addEventListener('click', function () {
-            const ok = orderPlaced.length === ORDER_CORRECT.length &&
-                orderPlaced.every(function (id, i) { return id === ORDER_CORRECT[i]; });
-
-            const result = document.getElementById('order-result');
-            result.textContent = ok ? 'Correct sequence.' : 'Not yet — check the sequence.';
-            result.className = 'result ' + (ok ? 'good' : 'bad');
-
-            document.getElementById('order-feedback').innerHTML =
-                '<div class="' + (ok ? 'ok' : 'no') + '"><strong>' +
-                (ok ? 'Correct.' : 'The recommended order is:') + '</strong> ' +
-                '1) authentic candidate essay without comments → 2) teacher AI-free model → ' +
-                '3) four IELTS criteria without descriptors → 4) students act as examiner on the ' +
-                'teacher’s writing → 5) use that experience to improve the candidate’s essay → ' +
-                '6) peer feedback through role play, after teacher feedback.</div>';
-        });
-    }
-
-    const resetOrderBtn = document.getElementById('reset-order');
-    if (resetOrderBtn) {
-        resetOrderBtn.addEventListener('click', function () {
-            orderPlaced = [];
-            renderOrder();
-            document.getElementById('order-result').textContent = '';
-            document.getElementById('order-feedback').innerHTML = '';
-        });
-    }
-
-    /* =====================================================
-       STEP 7 · TASK 2 INTRODUCTION + BODY PLAN
-       ===================================================== */
-    const TASK2_INTRO_KEY = 'bespellbee_task2_intro_v1';
-    const TASK2_JUSTIFY_KEY = 'bespellbee_task2_justify_v1';
-    const TASK2_PLAN_KEY = 'bespellbee_task2_plan_v1';
-    const task2Intro = document.getElementById('task2-intro');
-    const task2Justify = document.getElementById('task2-intro-justify');
-    const task2Plan = document.getElementById('task2-body-plan');
-    const task2Result = document.getElementById('task2-intro-result');
-
-    if (task2Intro) task2Intro.value = localStorage.getItem(TASK2_INTRO_KEY) || '';
-    if (task2Justify) task2Justify.value = localStorage.getItem(TASK2_JUSTIFY_KEY) || '';
-    if (task2Plan) task2Plan.value = localStorage.getItem(TASK2_PLAN_KEY) || '';
-
-    const saveTask2 = document.getElementById('save-task2-intro');
-    if (saveTask2) {
-        saveTask2.addEventListener('click', function () {
-            if (task2Intro) localStorage.setItem(TASK2_INTRO_KEY, task2Intro.value);
-            if (task2Justify) localStorage.setItem(TASK2_JUSTIFY_KEY, task2Justify.value);
-            if (task2Plan) localStorage.setItem(TASK2_PLAN_KEY, task2Plan.value);
-            task2Result.textContent = 'Task 2 introduction work saved locally.';
-            task2Result.className = 'result good';
-        });
-    }
-
-    const clearTask2 = document.getElementById('clear-task2-intro');
-    if (clearTask2) {
-        clearTask2.addEventListener('click', function () {
-            localStorage.removeItem(TASK2_INTRO_KEY);
-            localStorage.removeItem(TASK2_JUSTIFY_KEY);
-            localStorage.removeItem(TASK2_PLAN_KEY);
-            if (task2Intro) task2Intro.value = '';
-            if (task2Justify) task2Justify.value = '';
-            if (task2Plan) task2Plan.value = '';
-            task2Result.textContent = 'Cleared.';
-            task2Result.className = 'result';
-        });
-    }
-
-    /* initial render */
-    renderMap();
-    renderOrder();
-})();
-</script>
+            <div class="actions">
+                <button class="btn" type="button" id="save-task2-intro">Save introduction work</button>
+                <button class="btn ghost" type="button" id="clear-task2-intro">Clear</button>
+            </div>
+            <p class="result" id="task2-intro-result"></p>
+        </section>
 
 <!-- ============================================================ -->
 <!-- ====== PERSONALISED PLAN — FRONTEND TRACKING LAYER ====== -->
