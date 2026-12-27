@@ -272,6 +272,290 @@
         <a href="#cambridge">Advanced Cambridge English</a>
         <a href="#general-english">General English</a>
     </nav>
+<!-- ============ INTEGRATED SKILLS LAB ============ -->
+        <section class="task" id="integrated">
+            <h2>Integrated skills lab: reading question types → speaking → writing</h2>
+
+            <h3 class="step">Session slides — reference</h3>
+            <div class="slides-ref">
+                <div class="slide-card">
+                    <h4>Slides 1 &amp; 6 — Sounds familiar?</h4>
+                    <div class="slide-cols">
+                        <div>
+                            <strong>The prewired belief</strong>
+                            <p>“Speaking? Oh no… that’s my weakest skill!”</p>
+                        </div>
+                        <div>
+                            <strong>Misguided confidence</strong>
+                            <p>“Reading? Easy — just look at the text.”</p>
+                            <p>“Writing? Piece of cake — I just put my ideas down.”</p>
+                        </div>
+                        <div>
+                            <strong>The reality</strong>
+                            <p>Reading and writing require more cognitive effort than you think: organising ideas, choosing content, structuring your response.</p>
+                        </div>
+                    </div>
+                    <p class="note">“So, you’re not bad at speaking… you’re just brilliantly misled about your skills!”</p>
+                </div>
+
+                <div class="slide-card">
+                    <h4>Slide 2 — Learning objectives and procedures</h4>
+                    <ol>
+                        <li>Compare matching headings and matching features question types within and across skills, in particular in relation to speaking and writing. As a starting point, analyse the strategies and skills relating to MHQ and MFQ. Next, map these into Writing Part 2 and Speaking Part 3 for the former question type and Writing Task 1 for the latter.</li>
+                        <li>Take into account and dismantle students’ perceptions. Students usually think they are adequately skilled at writing and reading; as a teacher, start from speaking, then shift towards writing on the same topic, illustrating how cognitively exacting writing is as a skill.</li>
+                        <li>Showcase integrity as a teacher before preaching it and train students in giving peer feedback. Use a teacher’s AI-free writing models: an essay and a chart bar analysis. Before doing so, show them an authentic student’s writing. After that, provide the IELTS Writing 4 criteria and ask them to try to apply it to the teacher’s writing. Finally, they ask an LLM to generate answers to the same prompts. They compare the AI-generated responses to the student’s and the teacher’s.</li>
+                    </ol>
+                </div>
+
+                <div class="slide-card">
+                    <h4>Slide 3 — Mapping reading question types to speaking and writing tasks</h4>
+                    <ul>
+                        <li><strong>Matching Headings</strong> → Speaking Part 3 → Writing Part 2 → Speaking Part 3</li>
+                        <li><strong>Matching Features</strong> → Writing Task 1</li>
+                    </ul>
+                </div>
+
+                <div class="slide-card">
+                    <h4>Slides 4 &amp; 5 — Demystifying misconceptions about reading and writing vs. speaking</h4>
+                    <ul>
+                        <li>Take students’ perceptions seriously: start with a Speaking Part 3 task on the same subject as the essay.</li>
+                        <li>Record answers on Padlet for a record of the preliminary answer, to improve it after writing the essay.</li>
+                        <li>Show an authentic IELTS candidate’s essay without the examiner’s comments.</li>
+                        <li>Share the teacher’s original AI-free essay as a model.</li>
+                        <li>Provide the IELTS 4 criteria without the detailed descriptors.</li>
+                        <li>Empower students by assigning them the writing examiner’s role to evaluate the teacher’s writing, then use that nascent experience to improve the candidate’s.</li>
+                        <li>Peer feedback comes after teacher feedback, done through role play vicariously.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="step">Step 1 · Map MHQ and MFQ across skills</h3>
+            <p class="hint">Click a label, then click a slot. One slot is deliberately “not mapped here”.</p>
+
+            <div class="map-grid">
+                <div class="map-col">
+                    <h4>Reading</h4>
+                    <div class="slot map-slot" data-slot="mh-reading">
+                        <span class="slot-label">MHQ</span>
+                        <span class="slot-value">Click to place</span>
+                    </div>
+                    <div class="slot map-slot" data-slot="mf-reading">
+                        <span class="slot-label">MFQ</span>
+                        <span class="slot-value">Click to place</span>
+                    </div>
+                </div>
+                <div class="map-col">
+                    <h4>Speaking</h4>
+                    <div class="slot map-slot" data-slot="mh-speaking">
+                        <span class="slot-label">MHQ</span>
+                        <span class="slot-value">Click to place</span>
+                    </div>
+                    <div class="slot map-slot" data-slot="mf-speaking">
+                        <span class="slot-label">MFQ</span>
+                        <span class="slot-value">Click to place</span>
+                    </div>
+                </div>
+                <div class="map-col">
+                    <h4>Writing</h4>
+                    <div class="slot map-slot" data-slot="mh-writing">
+                        <span class="slot-label">MHQ</span>
+                        <span class="slot-value">Click to place</span>
+                    </div>
+                    <div class="slot map-slot" data-slot="mf-writing">
+                        <span class="slot-label">MFQ</span>
+                        <span class="slot-value">Click to place</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chip-pool" id="map-pool"></div>
+
+            <div class="actions">
+                <button class="btn" type="button" id="check-map">Check mapping</button>
+                <button class="btn ghost" type="button" id="reset-map">Reset</button>
+            </div>
+            <p class="result" id="map-result"></p>
+            <div class="feedback" id="map-feedback"></div>
+
+            <h3 class="step">Step 2 · Speaking Part 3 — same topic as the essay</h3>
+            <p class="hint">Record your answers directly below. The questions increase in difficulty and are based on the Writing Task 2 prompt about technology and health.</p>
+
+            <div class="callout">
+                <strong>Speaking Part 3 (4–5 minutes).</strong>
+                <ol style="margin:8px 0 0;padding-left:22px;">
+                    <li>How has technology changed the way people manage their health in recent years?</li>
+                    <li>Do you think remote work has improved or worsened people’s work–life balance and health?</li>
+                    <li>Some people say AI-assisted environmental technologies will make air and water cleaner. To what extent do you agree?</li>
+                    <li>Why might people feel more anxious about their health despite advances in medicine and technology?</li>
+                    <li>Should governments regulate emerging health technologies, or should individuals decide for themselves?</li>
+                    <li>To what extent will technological solutions to health problems depend on economic inequality?</li>
+                    <li>The prompt claims the average standard of people’s health is likely to be lower in the future than it is now. How far do you agree, and what role does technology play in your view?</li>
+                </ol>
+            </div>
+
+            <div class="record-box">
+                <p class="hint" style="margin:0 0 8px;">Record your spoken answers (like Padlet). If your browser blocks the microphone, type your notes below.</p>
+                <div class="actions">
+                    <button class="btn" type="button" id="record-speak">Start recording</button>
+                    <button class="btn ghost" type="button" id="stop-speak" disabled>Stop</button>
+                </div>
+                <audio id="speak-audio" controls style="display:none;"></audio>
+                <p class="result" id="record-result"></p>
+            </div>
+
+            <label for="speaking-note" class="hint">Preliminary spoken answer notes (optional):</label>
+            <textarea id="speaking-note" class="note"
+                placeholder="Type notes or a transcript of your Speaking Part 3 answers..."></textarea>
+
+            <div class="actions">
+                <button class="btn" type="button" id="save-speaking">Save notes</button>
+                <button class="btn ghost" type="button" id="clear-speaking">Clear notes</button>
+            </div>
+            <p class="result" id="speaking-result"></p>
+
+            <div class="callout">
+                <strong>Writing Task 2 prompt.</strong>
+                The average standard of people's health is likely to be lower in the future than it is now.
+                To what extent do you agree or disagree with this statement? Give reasons for your answer
+                and include any relevant examples from your own knowledge or experience.
+            </div>
+
+            <h3 class="step">Step 3 · Authentic candidate sample vs. teacher AI-free model</h3>
+            <p class="hint">First read the authentic candidate sample without examiner comments. Then read the teacher’s AI-free models. Do not evaluate yet.</p>
+
+            <div class="sample-box">
+                <h4>Authentic IELTS candidate response — Writing Task 1 (handwritten, no examiner comments)</h4>
+                <p>This is a bar chart of the number of men and women in further education in Britain in three periods. In 1970 Most of Men were studying part-time but from 1980, Studying part-time was decreased and Studying Full-time was increased and in 1990, it was twice as many students as in 1970.</p>
+                <p>On the other hand, Women studying Full-time were increased and not only Full-time, part-time also were increased. in 1990, Studying full-time was three times as many students as in 1970.</p>
+                <p>If compare Men and Women, as you see, in 1970, Men were studying more than women full-time or part-time but it changed from 1980 and then in 1990. Women were studying part-time more than Men and Studying full-time was same number.</p>
+                <p>It shows you Women has a high education now.</p>
+                <p class="note">Transcribed exactly from the candidate’s handwritten response. No examiner comments included.</p>
+            </div>
+
+            <div class="sample-box">
+                <h4>Teacher AI-free model — Writing Task 1</h4>
+                <p><strong>Introduction</strong> The graph shows the proportions of male and female students enrolled on a full-time or a part-time basis at the tertiary level over the timeframe extending from 1970 to 1990.</p>
+                <p><strong>Overview</strong> Overall, full-time education steadily increased across genders while part-time education fluctuated for men and regularly rose for women, with the peak being reached in 1990.</p>
+                <p><strong>Analysis</strong> In contradistinction to part-time education, men studying on a full-time schedule kept consistently augmenting from 100 thousand, to a little more than 100 thousands and finally to well over 200 thousand across the three time periods respectively. The same regularity is equally marked with women studying on a part-time timetable. Although the total number of female students enrolled in higher-education institutions outweighed that of men, there is a tendency towards stagnation between 1980 and 1990, with women plateauing at a little above 200 thousands, compared to men during the same period, whose enrolment rose from fewer than 150 thousand to a significant 200 thousand.</p>
+                <p class="note">Teacher vocabulary note: rose significantly = increase = soar = climb = jump = expand = surge from X to a significant/notable Y; fewer than/less than = just under ≠ well above.</p>
+            </div>
+
+            <div class="sample-box">
+                <h4>Teacher AI-free model — Writing Task 2, excerpt</h4>
+                <p>Whether you are driving your children to school or preparing a heartwarming dinner for your family on a cold winter night, be it on the radio or the TV, you probably inadvertently caught whiff of the toll of casualties dying of a certain familiar disease. Or, you might have staggered halfway through your ride or your proud walk to the dining room by the death knells regarding the incessantly emerging offsprings of viruses, such as the Corona type, wreaking havoc on people's immune systems with the myriad side effects several patients reported suffering from as a result of them taking the vaccines prescribed to them. You have most likely concurrently heard from the same news reporter about the advent of a new treatment of Parkinson's or a new medicine for Hepatitis. In the day and age where technology is advancing at a pace more dizzying than we could keep up with, the standard of our health is far from being endangered.</p>
+                <p>Due to the progress made in artificial intelligence, a number of jobs are rendered either redundant or obsolete. Many employers therefore are faced with two possibilities: either they lay off dispensable personnel or assign the ones with the most irreplaceably valued skills tasks they could carry out from the comfort of their homes. As such, parents do not need to fret as loudly as they do currently neither about the time lost on commuting their children to school nor the exorbitant fees they have to pay to daycare centers. With distance working, they could now just drop their little ones off to school without worrying about their senior manager telling them off about being late. What is more, they can now spend the childcare fare they used to pay instead on quality time activities such as going to the amusement park and having fun playing games together, fostering consequently their emotional wellbeing.</p>
+                <p class="note">Excerpt from the teacher’s original AI-free response. Full text used in class.</p>
+            </div>
+
+            <h3 class="step">Step 4 · Examiner role: apply the four IELTS criteria — no descriptors</h3>
+            <p class="hint">Select a band for each criterion, then reveal the calibration notes. There is no single “correct” band here — the aim is to calibrate your judgement against the teacher’s model.</p>
+
+            <details class="rubric-details" open>
+                <summary>IELTS Writing Key Assessment Criteria — student rubric</summary>
+                <div class="rubric-grid">
+                    <div class="rubric-card">
+                        <h4>Task 1 · Task Achievement (TA)</h4>
+                        <ul>
+                            <li>Selects key features of the information.</li>
+                            <li>Provides sufficient detail to illustrate these features.</li>
+                            <li>Reports information, figures and trends accurately.</li>
+                            <li>Compares or contrasts by highlighting identifiable trends, principal changes or differences.</li>
+                            <li>Presents the response in an appropriate format.</li>
+                        </ul>
+                    </div>
+                    <div class="rubric-card">
+                        <h4>Task 2 · Task Response (TR)</h4>
+                        <ul>
+                            <li>Fully responds to the task.</li>
+                            <li>Adequately extends and supports main ideas.</li>
+                            <li>Keeps ideas relevant to the task.</li>
+                            <li>Clearly opens the discourse, establishes a position and formulates conclusions.</li>
+                            <li>Uses an appropriate format.</li>
+                        </ul>
+                    </div>
+                    <div class="rubric-card">
+                        <h4>Coherence and Cohesion (CC)</h4>
+                        <ul>
+                            <li>Logically organises information and/or ideas.</li>
+                            <li>Uses paragraphing appropriately for topic organisation.</li>
+                            <li>Sequences ideas logically within and across paragraphs.</li>
+                            <li>Uses reference and substitution flexibly (articles, pronouns).</li>
+                            <li>Uses discourse markers appropriately to mark stages and signal relationships.</li>
+                        </ul>
+                    </div>
+                    <div class="rubric-card">
+                        <h4>Lexical Resource (LR)</h4>
+                        <ul>
+                            <li>Range of general words; uses synonyms to avoid repetition.</li>
+                            <li>Adequacy and appropriacy of vocabulary.</li>
+                            <li>Precision of word choice and expression.</li>
+                            <li>Control of collocations, idiomatic expressions and sophisticated phrasing.</li>
+                            <li>Density and communicative effect of spelling and word-formation errors.</li>
+                        </ul>
+                    </div>
+                    <div class="rubric-card" style="grid-column:1 / -1;">
+                        <h4>Grammatical Range and Accuracy (GRA)</h4>
+                        <ul>
+                            <li>Range and appropriacy of structures (simple, compound and complex sentences).</li>
+                            <li>Accuracy of simple, compound and complex sentences.</li>
+                            <li>Density and communicative effect of grammatical errors.</li>
+                            <li>Accurate and appropriate use of punctuation.</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+
+            <div id="criteria-wrap"></div>
+
+            <div class="actions">
+                <button class="btn" type="button" id="show-calibration">Show calibration notes</button>
+                <button class="btn ghost" type="button" id="reset-criteria">Reset</button>
+            </div>
+            <p class="result" id="criteria-result"></p>
+
+            <h3 class="step">Step 5 · Compare with an LLM — paste and evaluate only</h3>
+            <p class="hint">You are not expected to write an essay at this stage. Paste an AI-generated response below and evaluate it against the same four criteria.</p>
+
+            <label for="ai-response" class="hint">Paste the AI-generated response:</label>
+            <textarea id="ai-response" class="note"
+                placeholder="Paste the LLM-generated Task 1 or Task 2 response here..."></textarea>
+
+            <label for="llm-compare" class="hint">Evaluation notes — AI vs. candidate vs. teacher:</label>
+            <textarea id="llm-compare" class="note"
+                placeholder="Task Response / Coherence / Lexical Resource / Grammar..."></textarea>
+
+            <div class="actions">
+                <button class="btn" type="button" id="save-compare">Save comparison note</button>
+                <button class="btn ghost" type="button" id="clear-compare">Clear</button>
+            </div>
+            <p class="result" id="compare-result"></p>
+
+            <h3 class="step">Step 6 · Put the feedback cycle in order</h3>
+            <p class="hint">Click the steps in the order the session recommends. Click a placed step to remove it.</p>
+
+            <div class="chip-pool" id="order-pool"></div>
+            <div class="order-list" id="order-list"></div>
+
+            <div class="actions">
+                <button class="btn" type="button" id="check-order">Check order</button>
+                <button class="btn ghost" type="button" id="reset-order">Reset</button>
+            </div>
+            <p class="result" id="order-result"></p>
+            <div class="feedback" id="order-feedback"></div>
+        </section>
+
+        <!-- ============ PERSONALISED PLAN ============ -->
+        <section class="task" id="plan" style="display:none;">
+            <h2>🎯 Personalised plan</h2>
+            <p class="hint" id="plan-tier"></p>
+            <div id="plan-body"></div>
+            <div class="actions">
+                <button class="btn" type="button" id="gen-plan">Generate my plan</button>
+                <button class="btn ghost" type="button" id="reset-plan">Clear profile</button>
+            </div>
+            <p class="result" id="plan-result"></p>
+        </section>
+    </section>
 
     <!-- ============================================================ -->
     <!-- SECTION 1 · ACADEMIC IELTS PRACTICE                          -->
@@ -608,291 +892,7 @@
             <div class="feedback" id="yn-feedback"></div>
         </section>
 
-        <!-- ============ INTEGRATED SKILLS LAB ============ -->
-        <section class="task" id="integrated">
-            <h2>Integrated skills lab: reading question types → speaking → writing</h2>
-
-            <h3 class="step">Session slides — reference</h3>
-            <div class="slides-ref">
-                <div class="slide-card">
-                    <h4>Slides 1 &amp; 6 — Sounds familiar?</h4>
-                    <div class="slide-cols">
-                        <div>
-                            <strong>The prewired belief</strong>
-                            <p>“Speaking? Oh no… that’s my weakest skill!”</p>
-                        </div>
-                        <div>
-                            <strong>Misguided confidence</strong>
-                            <p>“Reading? Easy — just look at the text.”</p>
-                            <p>“Writing? Piece of cake — I just put my ideas down.”</p>
-                        </div>
-                        <div>
-                            <strong>The reality</strong>
-                            <p>Reading and writing require more cognitive effort than you think: organising ideas, choosing content, structuring your response.</p>
-                        </div>
-                    </div>
-                    <p class="note">“So, you’re not bad at speaking… you’re just brilliantly misled about your skills!”</p>
-                </div>
-
-                <div class="slide-card">
-                    <h4>Slide 2 — Learning objectives and procedures</h4>
-                    <ol>
-                        <li>Compare matching headings and matching features question types within and across skills, in particular in relation to speaking and writing. As a starting point, analyse the strategies and skills relating to MHQ and MFQ. Next, map these into Writing Part 2 and Speaking Part 3 for the former question type and Writing Task 1 for the latter.</li>
-                        <li>Take into account and dismantle students’ perceptions. Students usually think they are adequately skilled at writing and reading; as a teacher, start from speaking, then shift towards writing on the same topic, illustrating how cognitively exacting writing is as a skill.</li>
-                        <li>Showcase integrity as a teacher before preaching it and train students in giving peer feedback. Use a teacher’s AI-free writing models: an essay and a chart bar analysis. Before doing so, show them an authentic student’s writing. After that, provide the IELTS Writing 4 criteria and ask them to try to apply it to the teacher’s writing. Finally, they ask an LLM to generate answers to the same prompts. They compare the AI-generated responses to the student’s and the teacher’s.</li>
-                    </ol>
-                </div>
-
-                <div class="slide-card">
-                    <h4>Slide 3 — Mapping reading question types to speaking and writing tasks</h4>
-                    <ul>
-                        <li><strong>Matching Headings</strong> → Speaking Part 3 → Writing Part 2 → Speaking Part 3</li>
-                        <li><strong>Matching Features</strong> → Writing Task 1</li>
-                    </ul>
-                </div>
-
-                <div class="slide-card">
-                    <h4>Slides 4 &amp; 5 — Demystifying misconceptions about reading and writing vs. speaking</h4>
-                    <ul>
-                        <li>Take students’ perceptions seriously: start with a Speaking Part 3 task on the same subject as the essay.</li>
-                        <li>Record answers on Padlet for a record of the preliminary answer, to improve it after writing the essay.</li>
-                        <li>Show an authentic IELTS candidate’s essay without the examiner’s comments.</li>
-                        <li>Share the teacher’s original AI-free essay as a model.</li>
-                        <li>Provide the IELTS 4 criteria without the detailed descriptors.</li>
-                        <li>Empower students by assigning them the writing examiner’s role to evaluate the teacher’s writing, then use that nascent experience to improve the candidate’s.</li>
-                        <li>Peer feedback comes after teacher feedback, done through role play vicariously.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <h3 class="step">Step 1 · Map MHQ and MFQ across skills</h3>
-            <p class="hint">Click a label, then click a slot. One slot is deliberately “not mapped here”.</p>
-
-            <div class="map-grid">
-                <div class="map-col">
-                    <h4>Reading</h4>
-                    <div class="slot map-slot" data-slot="mh-reading">
-                        <span class="slot-label">MHQ</span>
-                        <span class="slot-value">Click to place</span>
-                    </div>
-                    <div class="slot map-slot" data-slot="mf-reading">
-                        <span class="slot-label">MFQ</span>
-                        <span class="slot-value">Click to place</span>
-                    </div>
-                </div>
-                <div class="map-col">
-                    <h4>Speaking</h4>
-                    <div class="slot map-slot" data-slot="mh-speaking">
-                        <span class="slot-label">MHQ</span>
-                        <span class="slot-value">Click to place</span>
-                    </div>
-                    <div class="slot map-slot" data-slot="mf-speaking">
-                        <span class="slot-label">MFQ</span>
-                        <span class="slot-value">Click to place</span>
-                    </div>
-                </div>
-                <div class="map-col">
-                    <h4>Writing</h4>
-                    <div class="slot map-slot" data-slot="mh-writing">
-                        <span class="slot-label">MHQ</span>
-                        <span class="slot-value">Click to place</span>
-                    </div>
-                    <div class="slot map-slot" data-slot="mf-writing">
-                        <span class="slot-label">MFQ</span>
-                        <span class="slot-value">Click to place</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="chip-pool" id="map-pool"></div>
-
-            <div class="actions">
-                <button class="btn" type="button" id="check-map">Check mapping</button>
-                <button class="btn ghost" type="button" id="reset-map">Reset</button>
-            </div>
-            <p class="result" id="map-result"></p>
-            <div class="feedback" id="map-feedback"></div>
-
-            <h3 class="step">Step 2 · Speaking Part 3 — same topic as the essay</h3>
-            <p class="hint">Record your answers directly below. The questions increase in difficulty and are based on the Writing Task 2 prompt about technology and health.</p>
-
-            <div class="callout">
-                <strong>Speaking Part 3 (4–5 minutes).</strong>
-                <ol style="margin:8px 0 0;padding-left:22px;">
-                    <li>How has technology changed the way people manage their health in recent years?</li>
-                    <li>Do you think remote work has improved or worsened people’s work–life balance and health?</li>
-                    <li>Some people say AI-assisted environmental technologies will make air and water cleaner. To what extent do you agree?</li>
-                    <li>Why might people feel more anxious about their health despite advances in medicine and technology?</li>
-                    <li>Should governments regulate emerging health technologies, or should individuals decide for themselves?</li>
-                    <li>To what extent will technological solutions to health problems depend on economic inequality?</li>
-                    <li>The prompt claims the average standard of people’s health is likely to be lower in the future than it is now. How far do you agree, and what role does technology play in your view?</li>
-                </ol>
-            </div>
-
-            <div class="record-box">
-                <p class="hint" style="margin:0 0 8px;">Record your spoken answers (like Padlet). If your browser blocks the microphone, type your notes below.</p>
-                <div class="actions">
-                    <button class="btn" type="button" id="record-speak">Start recording</button>
-                    <button class="btn ghost" type="button" id="stop-speak" disabled>Stop</button>
-                </div>
-                <audio id="speak-audio" controls style="display:none;"></audio>
-                <p class="result" id="record-result"></p>
-            </div>
-
-            <label for="speaking-note" class="hint">Preliminary spoken answer notes (optional):</label>
-            <textarea id="speaking-note" class="note"
-                placeholder="Type notes or a transcript of your Speaking Part 3 answers..."></textarea>
-
-            <div class="actions">
-                <button class="btn" type="button" id="save-speaking">Save notes</button>
-                <button class="btn ghost" type="button" id="clear-speaking">Clear notes</button>
-            </div>
-            <p class="result" id="speaking-result"></p>
-
-            <div class="callout">
-                <strong>Writing Task 2 prompt.</strong>
-                The average standard of people's health is likely to be lower in the future than it is now.
-                To what extent do you agree or disagree with this statement? Give reasons for your answer
-                and include any relevant examples from your own knowledge or experience.
-            </div>
-
-            <h3 class="step">Step 3 · Authentic candidate sample vs. teacher AI-free model</h3>
-            <p class="hint">First read the authentic candidate sample without examiner comments. Then read the teacher’s AI-free models. Do not evaluate yet.</p>
-
-            <div class="sample-box">
-                <h4>Authentic IELTS candidate response — Writing Task 1 (handwritten, no examiner comments)</h4>
-                <p>This is a bar chart of the number of men and women in further education in Britain in three periods. In 1970 Most of Men were studying part-time but from 1980, Studying part-time was decreased and Studying Full-time was increased and in 1990, it was twice as many students as in 1970.</p>
-                <p>On the other hand, Women studying Full-time were increased and not only Full-time, part-time also were increased. in 1990, Studying full-time was three times as many students as in 1970.</p>
-                <p>If compare Men and Women, as you see, in 1970, Men were studying more than women full-time or part-time but it changed from 1980 and then in 1990. Women were studying part-time more than Men and Studying full-time was same number.</p>
-                <p>It shows you Women has a high education now.</p>
-                <p class="note">Transcribed exactly from the candidate’s handwritten response. No examiner comments included.</p>
-            </div>
-
-            <div class="sample-box">
-                <h4>Teacher AI-free model — Writing Task 1</h4>
-                <p><strong>Introduction</strong> The graph shows the proportions of male and female students enrolled on a full-time or a part-time basis at the tertiary level over the timeframe extending from 1970 to 1990.</p>
-                <p><strong>Overview</strong> Overall, full-time education steadily increased across genders while part-time education fluctuated for men and regularly rose for women, with the peak being reached in 1990.</p>
-                <p><strong>Analysis</strong> In contradistinction to part-time education, men studying on a full-time schedule kept consistently augmenting from 100 thousand, to a little more than 100 thousands and finally to well over 200 thousand across the three time periods respectively. The same regularity is equally marked with women studying on a part-time timetable. Although the total number of female students enrolled in higher-education institutions outweighed that of men, there is a tendency towards stagnation between 1980 and 1990, with women plateauing at a little above 200 thousands, compared to men during the same period, whose enrolment rose from fewer than 150 thousand to a significant 200 thousand.</p>
-                <p class="note">Teacher vocabulary note: rose significantly = increase = soar = climb = jump = expand = surge from X to a significant/notable Y; fewer than/less than = just under ≠ well above.</p>
-            </div>
-
-            <div class="sample-box">
-                <h4>Teacher AI-free model — Writing Task 2, excerpt</h4>
-                <p>Whether you are driving your children to school or preparing a heartwarming dinner for your family on a cold winter night, be it on the radio or the TV, you probably inadvertently caught whiff of the toll of casualties dying of a certain familiar disease. Or, you might have staggered halfway through your ride or your proud walk to the dining room by the death knells regarding the incessantly emerging offsprings of viruses, such as the Corona type, wreaking havoc on people's immune systems with the myriad side effects several patients reported suffering from as a result of them taking the vaccines prescribed to them. You have most likely concurrently heard from the same news reporter about the advent of a new treatment of Parkinson's or a new medicine for Hepatitis. In the day and age where technology is advancing at a pace more dizzying than we could keep up with, the standard of our health is far from being endangered.</p>
-                <p>Due to the progress made in artificial intelligence, a number of jobs are rendered either redundant or obsolete. Many employers therefore are faced with two possibilities: either they lay off dispensable personnel or assign the ones with the most irreplaceably valued skills tasks they could carry out from the comfort of their homes. As such, parents do not need to fret as loudly as they do currently neither about the time lost on commuting their children to school nor the exorbitant fees they have to pay to daycare centers. With distance working, they could now just drop their little ones off to school without worrying about their senior manager telling them off about being late. What is more, they can now spend the childcare fare they used to pay instead on quality time activities such as going to the amusement park and having fun playing games together, fostering consequently their emotional wellbeing.</p>
-                <p class="note">Excerpt from the teacher’s original AI-free response. Full text used in class.</p>
-            </div>
-
-            <h3 class="step">Step 4 · Examiner role: apply the four IELTS criteria — no descriptors</h3>
-            <p class="hint">Select a band for each criterion, then reveal the calibration notes. There is no single “correct” band here — the aim is to calibrate your judgement against the teacher’s model.</p>
-
-            <details class="rubric-details" open>
-                <summary>IELTS Writing Key Assessment Criteria — student rubric</summary>
-                <div class="rubric-grid">
-                    <div class="rubric-card">
-                        <h4>Task 1 · Task Achievement (TA)</h4>
-                        <ul>
-                            <li>Selects key features of the information.</li>
-                            <li>Provides sufficient detail to illustrate these features.</li>
-                            <li>Reports information, figures and trends accurately.</li>
-                            <li>Compares or contrasts by highlighting identifiable trends, principal changes or differences.</li>
-                            <li>Presents the response in an appropriate format.</li>
-                        </ul>
-                    </div>
-                    <div class="rubric-card">
-                        <h4>Task 2 · Task Response (TR)</h4>
-                        <ul>
-                            <li>Fully responds to the task.</li>
-                            <li>Adequately extends and supports main ideas.</li>
-                            <li>Keeps ideas relevant to the task.</li>
-                            <li>Clearly opens the discourse, establishes a position and formulates conclusions.</li>
-                            <li>Uses an appropriate format.</li>
-                        </ul>
-                    </div>
-                    <div class="rubric-card">
-                        <h4>Coherence and Cohesion (CC)</h4>
-                        <ul>
-                            <li>Logically organises information and/or ideas.</li>
-                            <li>Uses paragraphing appropriately for topic organisation.</li>
-                            <li>Sequences ideas logically within and across paragraphs.</li>
-                            <li>Uses reference and substitution flexibly (articles, pronouns).</li>
-                            <li>Uses discourse markers appropriately to mark stages and signal relationships.</li>
-                        </ul>
-                    </div>
-                    <div class="rubric-card">
-                        <h4>Lexical Resource (LR)</h4>
-                        <ul>
-                            <li>Range of general words; uses synonyms to avoid repetition.</li>
-                            <li>Adequacy and appropriacy of vocabulary.</li>
-                            <li>Precision of word choice and expression.</li>
-                            <li>Control of collocations, idiomatic expressions and sophisticated phrasing.</li>
-                            <li>Density and communicative effect of spelling and word-formation errors.</li>
-                        </ul>
-                    </div>
-                    <div class="rubric-card" style="grid-column:1 / -1;">
-                        <h4>Grammatical Range and Accuracy (GRA)</h4>
-                        <ul>
-                            <li>Range and appropriacy of structures (simple, compound and complex sentences).</li>
-                            <li>Accuracy of simple, compound and complex sentences.</li>
-                            <li>Density and communicative effect of grammatical errors.</li>
-                            <li>Accurate and appropriate use of punctuation.</li>
-                        </ul>
-                    </div>
-                </div>
-            </details>
-
-            <div id="criteria-wrap"></div>
-
-            <div class="actions">
-                <button class="btn" type="button" id="show-calibration">Show calibration notes</button>
-                <button class="btn ghost" type="button" id="reset-criteria">Reset</button>
-            </div>
-            <p class="result" id="criteria-result"></p>
-
-            <h3 class="step">Step 5 · Compare with an LLM — paste and evaluate only</h3>
-            <p class="hint">You are not expected to write an essay at this stage. Paste an AI-generated response below and evaluate it against the same four criteria.</p>
-
-            <label for="ai-response" class="hint">Paste the AI-generated response:</label>
-            <textarea id="ai-response" class="note"
-                placeholder="Paste the LLM-generated Task 1 or Task 2 response here..."></textarea>
-
-            <label for="llm-compare" class="hint">Evaluation notes — AI vs. candidate vs. teacher:</label>
-            <textarea id="llm-compare" class="note"
-                placeholder="Task Response / Coherence / Lexical Resource / Grammar..."></textarea>
-
-            <div class="actions">
-                <button class="btn" type="button" id="save-compare">Save comparison note</button>
-                <button class="btn ghost" type="button" id="clear-compare">Clear</button>
-            </div>
-            <p class="result" id="compare-result"></p>
-
-            <h3 class="step">Step 6 · Put the feedback cycle in order</h3>
-            <p class="hint">Click the steps in the order the session recommends. Click a placed step to remove it.</p>
-
-            <div class="chip-pool" id="order-pool"></div>
-            <div class="order-list" id="order-list"></div>
-
-            <div class="actions">
-                <button class="btn" type="button" id="check-order">Check order</button>
-                <button class="btn ghost" type="button" id="reset-order">Reset</button>
-            </div>
-            <p class="result" id="order-result"></p>
-            <div class="feedback" id="order-feedback"></div>
-        </section>
-
-        <!-- ============ PERSONALISED PLAN ============ -->
-        <section class="task" id="plan" style="display:none;">
-            <h2>🎯 Personalised plan</h2>
-            <p class="hint" id="plan-tier"></p>
-            <div id="plan-body"></div>
-            <div class="actions">
-                <button class="btn" type="button" id="gen-plan">Generate my plan</button>
-                <button class="btn ghost" type="button" id="reset-plan">Clear profile</button>
-            </div>
-            <p class="result" id="plan-result"></p>
-        </section>
-    </section>
-
+        
     <!-- ============================================================ -->
     <!-- SECTION 2 · ADVANCED CAMBRIDGE ENGLISH                       -->
     <!-- ============================================================ -->
