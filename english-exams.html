@@ -319,12 +319,12 @@
                     <h4>Slides 4 &amp; 5 — Demystifying misconceptions about reading and writing vs. speaking</h4>
                     <ul>
                         <li>Take students’ perceptions seriously: start with a Speaking Part 3 task on the same subject as the essay.</li>
-                        <li>Record answers on Padlet for a record of the preliminary answer, to improve it after writing the essay.</li>
+                        <li>Record answers on Padlet for a record of the preliminary answer, then improve it after writing the essay.</li>
                         <li>Show an authentic IELTS candidate’s essay without the examiner’s comments.</li>
                         <li>Share the teacher’s original AI-free essay as a model.</li>
                         <li>Provide the IELTS 4 criteria without the detailed descriptors.</li>
                         <li>Empower students by assigning them the writing examiner’s role to evaluate the teacher’s writing, then use that nascent experience to improve the candidate’s.</li>
-                        <li>Peer feedback comes after teacher feedback, done through role play vicariously.</li>
+                        <li>Peer feedback comes after teacher feedback, done through role play vicariously at first .</li>
                     </ul>
                 </div>
             </div>
@@ -394,7 +394,7 @@
             </div>
 
             <div class="record-box">
-                <p class="hint" style="margin:0 0 8px;">Record your spoken answers (like Padlet). If your browser blocks the microphone, type your notes below.</p>
+                <p class="hint" style="margin:0 0 8px;">Record your spoken answer. If your browser blocks the microphone, grant BeSpellBee access.</p>
                 <div class="actions">
                     <button class="btn" type="button" id="record-speak">Start recording</button>
                     <button class="btn ghost" type="button" id="stop-speak" disabled>Stop</button>
@@ -403,9 +403,25 @@
                 <p class="result" id="record-result"></p>
             </div>
 
-            <label for="speaking-note" class="hint">Preliminary spoken answer notes (optional):</label>
-            <textarea id="speaking-note" class="note"
-                placeholder="Type notes or a transcript of your Speaking Part 3 answers..."></textarea>
+           
+
+            <div class="actions">
+                <button class="btn" type="button" id="save-speaking">Save notes</button>
+                <button class="btn ghost" type="button" id="clear-speaking">Clear notes</button>
+            </div>
+            <p class="result" id="speaking-result"></p>
+
+               <div class="record-box">
+                <p class="hint" style="margin:0 0 8px;">Record your spoken answers again after finishing the writing tasks. If your browser blocks the microphone, grant BeSpellBee access.</p>
+                <div class="actions">
+                    <button class="btn" type="button" id="record-speak">Start recording</button>
+                    <button class="btn ghost" type="button" id="stop-speak" disabled>Stop</button>
+                </div>
+                <audio id="speak-audio" controls style="display:none;"></audio>
+                <p class="result" id="record-result"></p>
+            </div>
+
+            
 
             <div class="actions">
                 <button class="btn" type="button" id="save-speaking">Save notes</button>
